@@ -44,6 +44,11 @@ services:
     image: image-tools-frontend:latest
     restart: unless-stopped
     logging: *logging
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 256
     environment:
       BACKEND_URL: http://api:8000
     ports:
