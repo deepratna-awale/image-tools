@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CodeXml, Gift, Layers, UserX } from "lucide-react";
 import { toolGroups } from "@/lib/tools";
+import InstaEmbroidTiles from "./components/instaembroid-tiles";
 import ToolTile from "./components/tool-tile";
 
 const HIGHLIGHTS = [
@@ -47,6 +48,7 @@ export default function Home() {
                 <ToolTile key={tool.href} tool={tool} />
               ))}
             </div>
+            {id === "convert" && <InstaEmbroidTiles />}
           </section>
         ))}
       </div>
