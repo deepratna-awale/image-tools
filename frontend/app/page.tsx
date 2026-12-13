@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { CodeXml, Gift, Layers, UserX } from "lucide-react";
+import { ArrowRight, CodeXml, Gift, Layers, Spool, UserX } from "lucide-react";
 import { toolGroups } from "@/lib/tools";
-import InstaEmbroidTiles from "./components/instaembroid-tiles";
 import ToolTile from "./components/tool-tile";
 
 const HIGHLIGHTS = [
@@ -48,10 +47,25 @@ export default function Home() {
                 <ToolTile key={tool.href} tool={tool} />
               ))}
             </div>
-            {id === "convert" && <InstaEmbroidTiles />}
           </section>
         ))}
       </div>
+
+      <Link
+        href="/embroidery-converters"
+        className="group mt-14 flex w-full items-center gap-4 rounded-2xl border border-border/70 bg-card/80 p-5 shadow-sm backdrop-blur transition hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 sm:p-6"
+      >
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <Spool className="size-5" />
+        </span>
+        <span className="flex flex-col gap-0.5">
+          <span className="font-semibold">Embroidery converters</span>
+          <span className="text-sm text-muted-foreground">
+            JPG to PES, DST to JEF and 50+ more picture and stitch file conversions for embroidery machines.
+          </span>
+        </span>
+        <ArrowRight className="ml-auto size-5 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary" />
+      </Link>
 
       <section className="mt-20 grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {HIGHLIGHTS.map(({ icon: Icon, title, text, href }) => {

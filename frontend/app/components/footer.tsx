@@ -43,8 +43,11 @@ export function Footer() {
         <a href="https://github.com/deepratna-awale/image-tools" className="transition-colors hover:text-foreground">
           GitHub
         </a>
+        <Link href="/embroidery-converters" className="transition-colors hover:text-foreground">
+          Embroidery converters
+        </Link>
         <a href="https://instaembroid.com" target="_blank" rel="noopener" className="transition-colors hover:text-foreground">
-          InstaEmbroid: embroidery file converter
+          InstaEmbroid
         </a>
       </div>
     </footer>
