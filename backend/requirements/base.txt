@@ -11,12 +11,13 @@ python-dotenv>=1.0.0
 # Image processing
 rembg>=2.0.0
 numpy>=1.24.0
-Pillow>=10.4.0
+Pillow>=13.0.0  # older versions have known vulnerabilities
 sd-parsers>=0.6
 opencv-python-headless>=4.8.0
 
 # AI Shield (gradients through the Stable Diffusion VAE encoders)
-torch>=2.4
+# spandrel_extra_arches 0.2.0 calls torch.jit.script, which torch 2.16 removed
+torch>=2.4,<2.16
 diffusers>=0.30
 safetensors>=0.4
 
