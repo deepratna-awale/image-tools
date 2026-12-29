@@ -12,3 +12,4 @@ mypy>=1.5.0
 # Development tools
 pre-commit>=3.4.0
 jupyter>=1.0.0
+soupsieve>=4.0.0; python_full_version >= "3.11.5"  # pulled in by jupyter; older versions have known vulnerabilities
