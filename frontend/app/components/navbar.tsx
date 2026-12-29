@@ -16,6 +16,7 @@ import {
 import { cn } from "@/lib/utils";
 import { type Tool, toolGroups } from "@/lib/tools";
 import { ModeToggle } from "./mode-toggle";
+import { SearchDialogButton } from "./tool-search";
 
 export function Logo() {
   return (
@@ -87,6 +88,7 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
+          <SearchDialogButton />
           <ModeToggle />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>

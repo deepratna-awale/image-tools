@@ -45,3 +45,19 @@ export function converterUrl(from: string, to: string) {
 export function stitchTargets(from: string) {
   return OUTPUT_FORMATS.filter((to) => to !== from);
 }
+
+/** The Embroidery Converters hub page. It isn't a tool, so it's listed here for search. */
+export const EMBROIDERY_PAGE = {
+  href: "/embroidery-converters",
+  name: "Embroidery Converters",
+  description: "JPG to PES, DST to JEF and 50+ more picture and stitch file conversions for embroidery machines.",
+  tags: [
+    "embroidery",
+    "stitch",
+    "sewing machine",
+    "digitize",
+    "embroidery file",
+    ...STITCH_FORMATS.map(({ id }) => id),
+    ...new Set(STITCH_FORMATS.flatMap(({ machines }) => machines.toLowerCase().split(/,\s*|\s+and\s+/))),
+  ],
+};

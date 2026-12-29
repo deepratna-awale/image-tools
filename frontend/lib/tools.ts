@@ -47,6 +47,8 @@ export interface Tool {
   image: string;
   icon: LucideIcon;
   category: ToolCategory;
+  /** Other words people use for this tool, for search. Typos and word order are handled there. */
+  tags?: string[];
   comingSoon?: boolean;
 }
 
@@ -73,6 +75,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/bg-remover.webp",
     icon: Eraser,
     category: "ai",
+    tags: ["remove background", "background eraser", "transparent background", "cut out", "cutout", "remove bg", "png maker", "delete background"],
   },
   {
     href: "/bg-changer",
@@ -81,6 +84,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/bg-changer.webp",
     icon: ImageIcon,
     category: "ai",
+    tags: ["change background", "replace background", "new background", "white background", "background colour"],
   },
   {
     href: "/blur-background",
@@ -89,6 +93,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/blur-background.webp",
     icon: Focus,
     category: "ai",
+    tags: ["portrait mode", "bokeh", "blur behind", "depth effect"],
   },
   {
     href: "/sky-swap",
@@ -97,6 +102,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/sky-swap.webp",
     icon: Sunset,
     category: "ai",
+    tags: ["replace sky", "change sky", "sunset", "sky replacement", "cloudy sky"],
   },
   {
     href: "/upscaler",
@@ -105,6 +111,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/upscaler.webp",
     icon: ImageUpscale,
     category: "ai",
+    tags: ["blurry photo", "unblur", "sharpen", "enhance", "enlarge", "make bigger", "increase resolution", "low resolution", "hd", "4k", "super resolution"],
   },
   {
     href: "/watermark-remover",
@@ -113,6 +120,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/watermark-remover.webp",
     icon: BrushCleaning,
     category: "ai",
+    tags: ["remove watermark", "remove logo", "remove text", "delete watermark"],
   },
   {
     href: "/object-eraser",
@@ -121,6 +129,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/object-eraser.webp",
     icon: WandSparkles,
     category: "ai",
+    tags: ["remove object", "remove person", "erase", "magic eraser", "inpaint", "remove people", "clean up"],
   },
   {
     href: "/photo-restorer",
@@ -129,6 +138,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/photo-restorer.webp",
     icon: History,
     category: "ai",
+    tags: ["restore old photo", "fix old photo", "repair photo", "unblur face", "enhance face", "scratched photo"],
   },
   {
     href: "/colorize",
@@ -137,6 +147,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/colorize.webp",
     icon: Palette,
     category: "ai",
+    tags: ["colourise", "black and white to colour", "add colour", "old photo colour", "grayscale"],
   },
   {
     href: "/outpainting",
@@ -145,6 +156,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/outpainting.webp",
     icon: Expand,
     category: "ai",
+    tags: ["extend image", "expand photo", "uncrop", "zoom out", "generative fill", "widen"],
   },
   {
     href: "/resize-convert",
@@ -153,6 +165,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/resize-convert.webp",
     icon: Scaling,
     category: "convert",
+    tags: ["make smaller", "make image smaller", "shrink", "reduce size", "reduce file size", "compress", "smaller file", "change size", "resize photo", "kb", "mb", "dimensions"],
   },
   {
     href: "/convert",
@@ -161,6 +174,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/convert.webp",
     icon: Repeat,
     category: "convert",
+    tags: ["change format", "file converter", "image converter", "convert image", "heic", "webp", "svg", "ico"],
   },
   {
     href: "/pdf-to-images",
@@ -169,6 +183,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/pdf-to-images.webp",
     icon: FileImage,
     category: "convert",
+    tags: ["pdf to jpg", "pdf to png", "extract pages", "pdf converter"],
   },
   {
     href: "/image-to-svg",
@@ -177,6 +192,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/image-to-svg.webp",
     icon: PenTool,
     category: "convert",
+    tags: ["vectorize", "trace", "vector", "logo to svg", "png to svg", "jpg to svg"],
   },
   {
     href: "/gif-maker",
@@ -185,6 +201,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/gif-maker.webp",
     icon: Film,
     category: "convert",
+    tags: ["animated gif", "video to gif", "photos to gif", "animation", "slideshow"],
   },
   {
     href: "/gif-editor",
@@ -193,6 +210,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/gif-editor.webp",
     icon: ImagePlay,
     category: "convert",
+    tags: ["resize gif", "gif speed", "reverse gif", "gif to mp4", "gif to video", "split gif", "frames"],
   },
   {
     href: "/favicon",
@@ -201,6 +219,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/favicon.webp",
     icon: Globe,
     category: "convert",
+    tags: ["website icon", "app icon", "ico", "apple touch icon", "site icon"],
   },
   {
     href: "/crop-rotate",
@@ -209,6 +228,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/crop-rotate.webp",
     icon: Crop,
     category: "edit",
+    tags: ["cut", "trim", "rotate", "flip", "mirror", "straighten", "aspect ratio", "instagram size"],
   },
   {
     href: "/adjust",
@@ -217,6 +237,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/adjust.webp",
     icon: SlidersHorizontal,
     category: "edit",
+    tags: ["brightness", "contrast", "saturation", "filter", "black and white", "grayscale", "sepia", "vintage", "edit photo", "exposure"],
   },
   {
     href: "/border",
@@ -225,6 +246,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/border.webp",
     icon: Frame,
     category: "edit",
+    tags: ["frame", "rounded corners", "circle crop", "profile picture", "padding", "square"],
   },
   {
     href: "/passport-photo",
@@ -233,6 +255,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/passport-photo.webp",
     icon: IdCard,
     category: "edit",
+    tags: ["visa photo", "id photo", "passport size", "photo id", "4x6 print"],
   },
   {
     href: "/watermark",
@@ -241,6 +264,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/watermark.webp",
     icon: Stamp,
     category: "edit",
+    tags: ["add watermark", "add text", "add logo", "copyright", "text on image", "caption", "protect photo"],
   },
   {
     href: "/images-to-pdf",
@@ -249,6 +273,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/images-to-pdf.webp",
     icon: FileText,
     category: "convert",
+    tags: ["jpg to pdf", "png to pdf", "combine images", "merge images", "photos to pdf", "scan to pdf"],
   },
   {
     href: "/remove-metadata",
@@ -257,6 +282,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/remove-metadata.webp",
     icon: ShieldCheck,
     category: "privacy",
+    tags: ["exif remover", "remove exif", "remove location", "gps", "privacy", "strip metadata"],
   },
   {
     href: "/censor",
@@ -265,6 +291,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/censor.webp",
     icon: EyeOff,
     category: "privacy",
+    tags: ["pixelate", "blur part", "redact", "hide name", "number plate", "license plate", "black bar"],
   },
   {
     href: "/face-blur",
@@ -273,6 +300,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/face-blur.webp",
     icon: ScanFace,
     category: "privacy",
+    tags: ["hide faces", "blur faces", "anonymize", "anonymise", "pixelate faces", "censor faces"],
   },
   {
     href: "/prompt-reader",
@@ -281,6 +309,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/prompt-reader.webp",
     icon: FileSearch,
     category: "privacy",
+    tags: ["stable diffusion", "ai prompt", "png info", "metadata viewer", "seed", "comfyui", "automatic1111", "exif viewer"],
   },
   {
     href: "/ai-shield",
@@ -289,6 +318,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/ai-shield.webp",
     icon: ShieldHalf,
     category: "privacy",
+    tags: ["protect art", "anti ai", "glaze", "nightshade", "no ai training", "ai cloak"],
   },
   {
     href: "/collage",
@@ -297,6 +327,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/collage.webp",
     icon: LayoutGrid,
     category: "create",
+    tags: ["photo grid", "combine photos", "stitch images", "join images", "side by side", "merge photos"],
   },
   {
     href: "/split-image",
@@ -305,6 +336,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/split-image.webp",
     icon: Grid3x3,
     category: "create",
+    tags: ["instagram grid", "carousel", "cut image into pieces", "slice", "tiles", "panorama split"],
   },
   {
     href: "/meme",
@@ -313,6 +345,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/meme.webp",
     icon: Laugh,
     category: "create",
+    tags: ["meme maker", "caption", "funny", "impact font", "add text"],
   },
   {
     href: "/image-to-text",
@@ -321,6 +354,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/image-to-text.webp",
     icon: ScanText,
     category: "utility",
+    tags: ["ocr", "extract text", "copy text", "read text", "picture to text", "screenshot to text", "scan"],
   },
   {
     href: "/color-palette",
@@ -329,6 +363,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/color-palette.webp",
     icon: Pipette,
     category: "utility",
+    tags: ["eyedropper", "hex code", "colour picker", "rgb", "color scheme", "colours"],
   },
   {
     href: "/compare",
@@ -337,6 +372,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/compare.webp",
     icon: Columns2,
     category: "utility",
+    tags: ["difference", "before after", "diff", "spot the difference", "side by side"],
   },
   {
     href: "/base64",
@@ -345,6 +381,7 @@ export const TOOLS: Tool[] = [
     image: "/tiles/base64.webp",
     icon: Binary,
     category: "utility",
+    tags: ["data uri", "encode", "decode", "base64 to image", "html", "css"],
   },
 ];
 
