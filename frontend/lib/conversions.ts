@@ -1,34 +1,36 @@
 // The "X to Y" converter pages: which formats each side offers, and their names
-import { ExportFormat } from "./formats";
+import type { ExportFormat } from "./formats";
 
 export interface InputFormat {
   id: string;
   label: string;
   /** What the format is, for the page text */
   about: string;
+  /** Other names and the devices that make it, for search */
+  tags?: string[];
 }
 
 export const INPUTS: InputFormat[] = [
-  { id: "heic", label: "HEIC", about: "the photo format iPhones and iPads save by default" },
-  { id: "jpg", label: "JPG", about: "the most widely supported photo format" },
+  { id: "heic", label: "HEIC", about: "the photo format iPhones and iPads save by default", tags: ["iphone", "ipad", "apple", "heif", "ios"] },
+  { id: "jpg", label: "JPG", about: "the most widely supported photo format", tags: ["jpeg", "jfif"] },
   { id: "png", label: "PNG", about: "a lossless format that keeps transparency" },
   { id: "webp", label: "WebP", about: "Google's web image format, smaller than JPG and PNG" },
   { id: "avif", label: "AVIF", about: "a modern, very small web image format based on AV1" },
-  { id: "jxl", label: "JPEG XL", about: "the next-generation JPEG successor" },
-  { id: "gif", label: "GIF", about: "the classic 256-colour format for simple graphics and animations" },
-  { id: "svg", label: "SVG", about: "a vector graphics format used for logos and icons" },
-  { id: "tiff", label: "TIFF", about: "a high-quality format used in printing and scanning" },
-  { id: "bmp", label: "BMP", about: "the uncompressed Windows bitmap format" },
-  { id: "ico", label: "ICO", about: "the Windows icon and favicon format" },
-  { id: "psd", label: "PSD", about: "Adobe Photoshop's document format (the flattened image is used)" },
-  { id: "dng", label: "DNG", about: "Adobe's open camera RAW format (the camera's full-size preview is used)" },
-  { id: "cr2", label: "CR2", about: "Canon's camera RAW format (the camera's full-size preview is used)" },
-  { id: "cr3", label: "CR3", about: "Canon's newer camera RAW format (the camera's full-size preview is used)" },
-  { id: "nef", label: "NEF", about: "Nikon's camera RAW format (the camera's full-size preview is used)" },
-  { id: "arw", label: "ARW", about: "Sony's camera RAW format (the camera's full-size preview is used)" },
-  { id: "raf", label: "RAF", about: "Fujifilm's camera RAW format (the camera's full-size preview is used)" },
-  { id: "orf", label: "ORF", about: "Olympus/OM System's camera RAW format (the camera's full-size preview is used)" },
-  { id: "rw2", label: "RW2", about: "Panasonic's camera RAW format (the camera's full-size preview is used)" },
+  { id: "jxl", label: "JPEG XL", about: "the next-generation JPEG successor", tags: ["jpegxl", "xl"] },
+  { id: "gif", label: "GIF", about: "the classic 256-colour format for simple graphics and animations", tags: ["animation"] },
+  { id: "svg", label: "SVG", about: "a vector graphics format used for logos and icons", tags: ["vector", "logo"] },
+  { id: "tiff", label: "TIFF", about: "a high-quality format used in printing and scanning", tags: ["tif", "scan"] },
+  { id: "bmp", label: "BMP", about: "the uncompressed Windows bitmap format", tags: ["bitmap"] },
+  { id: "ico", label: "ICO", about: "the Windows icon and favicon format", tags: ["icon", "favicon"] },
+  { id: "psd", label: "PSD", about: "Adobe Photoshop's document format (the flattened image is used)", tags: ["photoshop"] },
+  { id: "dng", label: "DNG", about: "Adobe's open camera RAW format (the camera's full-size preview is used)", tags: ["raw"] },
+  { id: "cr2", label: "CR2", about: "Canon's camera RAW format (the camera's full-size preview is used)", tags: ["raw", "canon"] },
+  { id: "cr3", label: "CR3", about: "Canon's newer camera RAW format (the camera's full-size preview is used)", tags: ["raw", "canon"] },
+  { id: "nef", label: "NEF", about: "Nikon's camera RAW format (the camera's full-size preview is used)", tags: ["raw", "nikon"] },
+  { id: "arw", label: "ARW", about: "Sony's camera RAW format (the camera's full-size preview is used)", tags: ["raw", "sony"] },
+  { id: "raf", label: "RAF", about: "Fujifilm's camera RAW format (the camera's full-size preview is used)", tags: ["raw", "fujifilm", "fuji"] },
+  { id: "orf", label: "ORF", about: "Olympus/OM System's camera RAW format (the camera's full-size preview is used)", tags: ["raw", "olympus"] },
+  { id: "rw2", label: "RW2", about: "Panasonic's camera RAW format (the camera's full-size preview is used)", tags: ["raw", "panasonic", "lumix"] },
 ];
 
 export const OUTPUTS: { id: ExportFormat; label: string; why: string }[] = [

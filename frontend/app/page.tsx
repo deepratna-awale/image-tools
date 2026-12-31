@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, CodeXml, Gift, Layers, Spool, UserX } from "lucide-react";
 import { toolGroups } from "@/lib/tools";
 import ToolTile from "./components/tool-tile";
+import { ToolSearch } from "./components/tool-search";
 
 const HIGHLIGHTS = [
   { icon: Gift, title: "Free", text: "Every tool is free to use." },
@@ -31,6 +32,7 @@ export default function Home() {
         <p className="max-w-xl text-lg text-muted-foreground text-balance">
           Resize and convert, remove or blur backgrounds, make passport photos and more, all in one place.
         </p>
+        <ToolSearch className="mt-2 max-w-2xl" />
       </section>
 
       <div className="flex w-full flex-col gap-14">
